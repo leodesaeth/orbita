@@ -69,10 +69,10 @@ export function Cabecalho() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Fale conosco pelo WhatsApp"
-          className="flex h-10 items-center gap-2 rounded-full bg-lime px-3 text-sm font-bold text-obsidian hover:brightness-95 sm:px-4"
+          className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-lime px-3 text-sm font-bold text-obsidian hover:brightness-95 lg:px-4"
         >
           <IconeWhatsApp tamanho={20} />
-          <span className="hidden sm:inline">Fale conosco</span>
+          <span className="hidden lg:inline">Fale conosco</span>
         </a>
       </div>
     </header>
