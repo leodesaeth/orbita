@@ -1,17 +1,24 @@
--- ORBITA — teste de segurança (RLS). Não altera nada: tudo roda dentro de uma
--- transação desfeita no fim. Cada linha do resultado deve mostrar ok = true.
+-- ORBITA — teste de segurança (RLS). Cole no SQL Editor do Supabase e clique em Run.
+-- Resultado esperado: 20 linhas, todas com ok = true.
+-- Não deixa nada gravado: as gravações do admin são desfeitas na hora,
+-- e os dados de teste são apagados no fim.
 --
 -- Simula três pessoas:
---   visitante  = sem login (papel anon)
---   logado     = conta logada que NÃO está em admins
---   admin      = conta logada que está em admins
+--   visitante = sem login (papel anon)
+--   logado    = conta logada que NÃO está em admins
+--   admin     = conta logada que está em admins
 
-begin;
-
-create temp table resultado (ordem int, pessoa text, teste text, ok boolean) on commit drop;
+reset role;
+create temp table if not exists resultado (ordem int, pessoa text, teste text, ok boolean);
+truncate resultado;
 grant insert on resultado to anon, authenticated;
 
--- Dados de teste (apagados no rollback)
+-- Limpa restos de uma execução anterior interrompida
+delete from public.products where slug in ('teste-ativo', 'teste-inativo');
+delete from auth.users where id in ('00000000-0000-0000-0000-00000000000a',
+                                    '00000000-0000-0000-0000-00000000000b');
+
+-- Dados de teste
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000000a', 'admin-teste@orbita.invalid'),
   ('00000000-0000-0000-0000-00000000000b', 'logado-teste@orbita.invalid');
@@ -20,9 +27,9 @@ insert into public.products (slug, brand, model, color, model_key, audience, pri
 values ('teste-ativo', 'Teste', 'Ativo', 'Preto', 'teste-ativo', 'unissex', 10000, true),
        ('teste-inativo', 'Teste', 'Inativo', 'Preto', 'teste-inativo', 'unissex', 10000, false);
 
--- ---------------------------------------------------------------- visitante
-set local role anon;
-select set_config('request.jwt.claims', '', true);
+-- ------------------------------------------------------------------ visitante
+select set_config('request.jwt.claims', '', false);
+set role anon;
 
 do $$
 declare n int; ok boolean;
@@ -72,11 +79,11 @@ begin
   insert into resultado values (8, 'visitante', 'Não envia arquivo', ok);
 end $$;
 
--- ---------------------------------------------------------------- logado sem ser admin
+-- ------------------------------------------------------------------ logado sem ser admin
 reset role;
-set local role authenticated;
 select set_config('request.jwt.claims',
-  '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
+  '{"sub":"00000000-0000-0000-0000-00000000000b","role":"authenticated"}', false);
+set role authenticated;
 
 do $$
 declare n int; ok boolean;
@@ -128,11 +135,13 @@ begin
   insert into resultado values (15, 'logado', 'Não envia arquivo', ok);
 end $$;
 
--- ---------------------------------------------------------------- admin
+-- ------------------------------------------------------------------ admin
+-- Cada gravação do admin é desfeita logo em seguida (raise 'desfazer'):
+-- o teste confirma que ela foi aceita sem deixar nada no banco.
 reset role;
-set local role authenticated;
 select set_config('request.jwt.claims',
-  '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', true);
+  '{"sub":"00000000-0000-0000-0000-00000000000a","role":"authenticated"}', false);
+set role authenticated;
 
 do $$
 declare n int; ok boolean;
@@ -143,28 +152,42 @@ begin
   begin
     insert into public.products (slug, brand, model, color, model_key, audience, price_cents)
     values ('teste-admin', 'Teste', 'Admin', 'Preto', 'teste-admin', 'unissex', 20000);
-    ok := true;
-  exception when others then ok := false;
+    raise exception 'desfazer';
+  exception when others then ok := (sqlerrm = 'desfazer');
   end;
   insert into resultado values (17, 'admin', 'Cadastra produto', ok);
 
-  update public.products set price_cents = 15000 where slug = 'teste-ativo';
-  get diagnostics n = row_count;
-  insert into resultado values (18, 'admin', 'Altera preço', n = 1);
+  begin
+    update public.products set price_cents = 15000 where slug = 'teste-ativo';
+    get diagnostics n = row_count;
+    if n = 1 then raise exception 'desfazer'; end if;
+    ok := false;
+  exception when others then ok := (sqlerrm = 'desfazer');
+  end;
+  insert into resultado values (18, 'admin', 'Altera preço', ok);
 
-  update public.store_settings set whatsapp = '5511999999999';
-  get diagnostics n = row_count;
-  insert into resultado values (19, 'admin', 'Altera WhatsApp da loja', n = 1);
+  begin
+    update public.store_settings set whatsapp = '5511999999999';
+    get diagnostics n = row_count;
+    if n = 1 then raise exception 'desfazer'; end if;
+    ok := false;
+  exception when others then ok := (sqlerrm = 'desfazer');
+  end;
+  insert into resultado values (19, 'admin', 'Altera WhatsApp da loja', ok);
 
   begin
     insert into storage.objects (bucket_id, name) values ('midia', 'teste-admin.jpg');
-    ok := true;
-  exception when others then ok := false;
+    raise exception 'desfazer';
+  exception when others then ok := (sqlerrm = 'desfazer');
   end;
   insert into resultado values (20, 'admin', 'Envia arquivo', ok);
 end $$;
 
+-- ------------------------------------------------------------------ limpeza
 reset role;
-select ordem, pessoa, teste, ok from resultado order by ordem;
+select set_config('request.jwt.claims', '', false);
+delete from public.products where slug in ('teste-ativo', 'teste-inativo');
+delete from auth.users where id in ('00000000-0000-0000-0000-00000000000a',
+                                    '00000000-0000-0000-0000-00000000000b');
 
-rollback;
+select ordem, pessoa, teste, ok from resultado order by ordem;
