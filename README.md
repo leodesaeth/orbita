@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ORBITA — Seu estilo em movimento
 
-## Getting Started
+Catálogo digital de tênis multimarcas com contato pelo WhatsApp.
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Supabase (a partir da entrega 1.2) · Vercel.
 
-First, run the development server:
+## Estado atual: entrega 1.1 — projeto base
+
+- Identidade aplicada: cores (Obsidian, Grafite, Lime, Branco gelo), fonte Archivo e logo.
+- Página provisória para conferir marca, cores e fonte no celular.
+- Site fora do Google (`noindex`) até o lançamento.
+
+## Rodar no computador
+
+Requer Node.js 20 ou mais recente.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de produção
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Publicar na Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Envie esta pasta para um repositório no GitHub.
+2. Na Vercel: **Add New → Project → Import** o repositório.
+3. Mantenha as opções detectadas (Framework: Next.js) e clique em **Deploy**.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Nenhuma variável de ambiente é necessária nesta entrega.
 
-## Learn More
+## Organização
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/app/layout.tsx      fonte, metadados, cor do navegador
+src/app/globals.css     cores e estilos da marca (tokens do Tailwind)
+src/app/page.tsx        página provisória (será a Home na etapa 2)
+src/app/icon.svg        ícone da aba
+src/app/fonts/          Archivo variável (licença OFL)
+src/components/Logo.tsx logo ORBITA
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Regras de cor
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Lime** só como fundo de ação (botão do WhatsApp, filtro ativo, selo de oferta), sempre com texto Obsidian.
+  Nunca usar Lime como cor de texto sobre fundo claro.
+- Catálogo e produto em fundo Branco gelo; cabeçalho, capa e rodapé em Obsidian.

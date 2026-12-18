@@ -1,69 +1,97 @@
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
+
+// Entrega 1.1 — página provisória para validar marca, cores e tipografia
+// no celular. Será substituída pela Home real na etapa 2.
+
+const paleta = [
+  { nome: "Preto Obsidian", hex: "#101216", papel: "Marca, títulos, preço", classe: "bg-obsidian text-gelo" },
+  { nome: "Grafite", hex: "#292D33", papel: "Superfícies escuras", classe: "bg-grafite text-gelo" },
+  { nome: "Orbit Lime", hex: "#C5F04A", papel: "Somente ação", classe: "bg-lime text-obsidian" },
+  { nome: "Branco gelo", hex: "#F5F5F0", papel: "Fundo do catálogo", classe: "bg-gelo text-obsidian ring-1 ring-inset ring-nevoa" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <header className="bg-obsidian">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
+          <Logo className="text-2xl sm:text-3xl" />
+          <span className="rotulo text-gelo/60">Em breve</span>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        <section className="bg-obsidian text-gelo">
+          <div className="mx-auto max-w-6xl px-4 pb-14 pt-10 sm:px-6 sm:pb-24 sm:pt-16">
+            <p className="rotulo text-lime">Tênis multimarcas</p>
+            <h1 className="titulo-marca mt-4 text-[10.5vw] sm:text-7xl lg:text-8xl">
+              Seu estilo
+              <br />
+              em movimento.
+            </h1>
+            <p className="mt-6 max-w-md text-base text-gelo/75 sm:text-lg">
+              Masculino, feminino e infantil. Escolha o seu modelo e fale direto
+              com a loja pelo WhatsApp.
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+          <p className="rotulo text-cinza">Prévia da identidade · provisória</p>
+          <h2 className="mt-2 text-2xl font-bold sm:text-3xl">
+            O catálogo está sendo montado.
+          </h2>
+          <p className="mt-2 max-w-prose text-cinza">
+            Esta página existe para conferir marca, cores e fonte no seu
+            celular. Ela será substituída pela vitrine na próxima etapa.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {paleta.map((cor) => (
+              <li key={cor.hex} className={`rounded-card p-4 ${cor.classe}`}>
+                <span className="block text-sm font-semibold">{cor.nome}</span>
+                <span className="mt-6 block font-mono text-xs opacity-80">{cor.hex}</span>
+                <span className="block text-xs opacity-80">{cor.papel}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <div className="rounded-card bg-white p-5 ring-1 ring-inset ring-nevoa">
+              <p className="rotulo text-cinza">Tipografia · Archivo</p>
+              <p className="titulo-marca mt-3 text-4xl">Air Max 90</p>
+              <p className="rotulo mt-4 text-cinza">Nike</p>
+              <p className="mt-1 font-medium">Air Max 90 · Branco/Preto</p>
+              <p className="mt-2 text-lg font-bold">
+                R$ 599,90{" "}
+                <span className="text-sm font-normal text-cinza line-through">R$ 699,90</span>
+              </p>
+            </div>
+
+            <div className="flex flex-col justify-between rounded-card bg-white p-5 ring-1 ring-inset ring-nevoa">
+              <div>
+                <p className="rotulo text-cinza">Botão de ação</p>
+                <p className="mt-3 text-cinza">
+                  O Lime aparece só aqui: no botão que leva ao WhatsApp.
+                </p>
+              </div>
+              <span
+                aria-disabled="true"
+                className="mt-6 flex h-12 w-full items-center justify-center rounded-card bg-lime font-semibold text-obsidian"
+              >
+                Exemplo: Chamar no WhatsApp
+              </span>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="bg-obsidian text-gelo/60">
+        <div className="pb-seguro mx-auto flex max-w-6xl items-center justify-between px-4 pt-6 text-sm sm:px-6">
+          <Logo className="text-lg" />
+          <span>Seu estilo em movimento.</span>
+        </div>
+      </footer>
+    </>
   );
 }
