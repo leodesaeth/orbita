@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { GradeProdutos } from "@/components/CardProduto";
 import {
@@ -40,8 +40,6 @@ function Chip({ ativo, onClick, children }: { ativo: boolean; onClick: () => voi
 }
 
 export function Catalogo({ produtos, titulo, fixo = {} }: Props) {
-  const router = useRouter();
-  const pathname = usePathname();
   const params = useSearchParams();
 
   const busca = params.get("busca") ?? "";
@@ -52,16 +50,20 @@ export function Catalogo({ produtos, titulo, fixo = {} }: Props) {
   const faixa = params.get("preco");
   const ordem = (params.get("ordem") as OrdemId) ?? "destaques";
 
+  // Filtros na URL pela History API nativa: atualiza na hora, sem nova consulta ao servidor
+  // (o Next.js sincroniza useSearchParams). Só a parte "?..." muda; o caminho fica como está.
+  function irPara(qs: string) {
+    window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
+  }
   function definir(chave: string, valor: string | null) {
     const novo = new URLSearchParams(params.toString());
     if (valor === null || valor === "") novo.delete(chave);
     else novo.set(chave, valor);
-    const qs = novo.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    irPara(novo.toString());
   }
   function limpar() {
     setTexto("");
-    router.replace(pathname, { scroll: false });
+    irPara("");
   }
   const alternar = (chave: string, valor: string, atual: string | null) =>
     definir(chave, atual === valor ? null : valor);
@@ -151,7 +153,7 @@ export function Catalogo({ produtos, titulo, fixo = {} }: Props) {
           </div>
         )}
 
-        <details className="group rounded-card bg-white ring-1 ring-inset ring-nevoa" open={filtrosAtivos > 1 || undefined}>
+        <details className="group rounded-card bg-white ring-1 ring-inset ring-nevoa" open={filtrosAtivos > 0 || undefined}>
           <summary className="flex h-12 cursor-pointer list-none items-center justify-between px-4 font-semibold [&::-webkit-details-marker]:hidden">
             <span>
               Mais filtros
