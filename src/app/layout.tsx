@@ -15,6 +15,14 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
+// Knewave (licença OFL): letra de pincel usada só no destaque "MOVIMENTO." da capa. ~17 KB.
+const pincel = localFont({
+  src: "./fonts/knewave.woff2",
+  weight: "400",
+  variable: "--font-knewave",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(LOJA.siteUrl),
   title: {
@@ -37,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={archivo.variable}>
+    <html lang="pt-BR" className={`${archivo.variable} ${pincel.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <Cabecalho />
         <main className="flex-1">{children}</main>

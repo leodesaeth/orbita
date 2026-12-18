@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { GradeProdutos } from "@/components/CardProduto";
-import { PUBLICOS, capa, emOferta, marcas, ordenar, todosProdutos } from "@/lib/catalogo";
+import { Hero } from "@/components/Hero";
+import { PUBLICOS, emOferta, marcas, ordenar, todosProdutos } from "@/lib/catalogo";
 import { LOJA } from "@/lib/loja";
 
 function Secao({ titulo, href, children }: { titulo: string; href?: string; children: React.ReactNode }) {
@@ -25,62 +25,10 @@ export default function Home() {
   const destaques = ordenar(produtos.filter((p) => p.destaque), "destaques").slice(0, 8);
   const novidades = ordenar(produtos, "recentes").slice(0, 8);
   const ofertas = produtos.filter(emOferta).slice(0, 8);
-  const fotoCapa = destaques[0] ? capa(destaques[0]) : null;
 
   return (
     <>
-      {/* Capa */}
-      <section className="bg-obsidian text-gelo">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-10 pt-8 sm:px-6 md:grid-cols-[1.1fr_0.9fr] md:pb-16 md:pt-14">
-          <div>
-            <p className="rotulo text-lime">Tênis multimarcas</p>
-            <h1 className="titulo-marca mt-4 text-[10.5vw] sm:text-7xl lg:text-8xl">
-              Seu estilo
-              <br />
-              em movimento.
-            </h1>
-            <p className="mt-5 max-w-md text-base text-gelo/75 sm:text-lg">
-              Masculino, feminino e infantil. Escolha o seu modelo e fale direto com a loja pelo WhatsApp.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                href="/tenis"
-                className="flex h-12 items-center rounded-card bg-gelo px-6 font-bold text-obsidian hover:bg-white"
-              >
-                Ver catálogo
-              </Link>
-              {ofertas.length > 0 && (
-                <Link
-                  href="/ofertas"
-                  className="flex h-12 items-center rounded-card px-6 font-bold ring-1 ring-inset ring-gelo/30 hover:ring-gelo"
-                >
-                  Ofertas
-                </Link>
-              )}
-            </div>
-          </div>
-          {fotoCapa && destaques[0] && (
-            <Link
-              href={`/produto/${destaques[0].slug}`}
-              className="relative block aspect-[4/5] overflow-hidden rounded-card md:aspect-[3/4]"
-            >
-              <Image
-                src={fotoCapa.src}
-                alt={fotoCapa.alt}
-                width={fotoCapa.largura}
-                height={fotoCapa.altura}
-                priority
-                unoptimized
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="h-full w-full object-cover"
-              />
-              <span className="absolute bottom-3 left-3 rounded bg-obsidian/85 px-3 py-1.5 text-sm font-semibold">
-                {destaques[0].marca} {destaques[0].modelo}
-              </span>
-            </Link>
-          )}
-        </div>
-      </section>
+      <Hero destaques={destaques} totalModelos={produtos.length} />
 
       {/* Atalhos por público */}
       <nav aria-label="Comprar por público" className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">

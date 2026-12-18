@@ -10,6 +10,7 @@
   --color-nevoa: #e8e8e2; /* fundo das fotos, bordas de card */
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-pincel: var(--font-knewave), var(--font-archivo), sans-serif;
 
   --radius-card: 8px;
 }

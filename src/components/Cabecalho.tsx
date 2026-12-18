@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { IconeWhatsApp } from "@/components/IconeWhatsApp";
 import { PUBLICOS } from "@/lib/catalogo";
+import { linkWhatsApp } from "@/lib/whatsapp";
 
 const LINKS = [...PUBLICOS.map((p) => ({ href: p.rota, rotulo: p.rotulo })), { href: "/ofertas", rotulo: "Ofertas" }];
 
@@ -62,6 +64,16 @@ export function Cabecalho() {
         >
           <IconeBusca />
         </Link>
+        <a
+          href={linkWhatsApp("Olá, ORBITA! Vim pelo catálogo e quero ajuda para escolher um tênis.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Fale conosco pelo WhatsApp"
+          className="flex h-10 items-center gap-2 rounded-full bg-lime px-3 text-sm font-bold text-obsidian hover:brightness-95 sm:px-4"
+        >
+          <IconeWhatsApp tamanho={20} />
+          <span className="hidden sm:inline">Fale conosco</span>
+        </a>
       </div>
     </header>
   );
