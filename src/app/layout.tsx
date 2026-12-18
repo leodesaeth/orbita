@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Cabecalho } from "@/components/Cabecalho";
+import { Rodape } from "@/components/Rodape";
+import { LOJA } from "@/lib/loja";
 import "./globals.css";
 
 // Archivo (licença OFL) servida pelo próprio site: um único arquivo variável
@@ -13,6 +16,7 @@ const archivo = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(LOJA.siteUrl),
   title: {
     default: "ORBITA — Seu estilo em movimento",
     template: "%s · ORBITA",
@@ -34,7 +38,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={archivo.variable}>
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <Cabecalho />
+        <main className="flex-1">{children}</main>
+        <Rodape />
+      </body>
     </html>
   );
 }

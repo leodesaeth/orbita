@@ -87,7 +87,3 @@ export const produtosExemplo: Produto[] = [
     exemplo: true,
   },
 ];
-
-/** Formata centavos como "R$ 599,90". */
-export const formatarPreco = (centavos: number) =>
-  (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

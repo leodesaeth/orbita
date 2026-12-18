@@ -51,12 +51,12 @@ async function checar(): Promise<Checagem[]> {
 
 export default function Status() {
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-4 py-10">
+    <div className="mx-auto w-full max-w-xl px-4 py-10">
       <p className="rotulo text-cinza">ORBITA · status técnico</p>
       <Suspense fallback={<p className="mt-2 text-cinza">Consultando o banco…</p>}>
         <Resultado />
       </Suspense>
-    </main>
+    </div>
   );
 }
 
