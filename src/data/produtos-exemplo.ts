@@ -1,16 +1,17 @@
 import type { Midia, Produto } from "@/lib/tipos";
 
 // ⚠️ DADOS PROVISÓRIOS — criados para o projeto não travar.
-// Nomes, cores, preços, numerações e públicos são suposições e precisam ser
-// conferidos pela loja. As fotos são reais (enviadas pela loja).
+// Nomes, cores, preços, numerações, públicos e descrições são suposições e
+// precisam ser conferidos pela loja. As fotos são reais (enviadas pela loja).
 // Na etapa 3 estes produtos vão para o Supabase e passam a ser editados pelo painel.
 
-const foto = (arquivo: string, alt: string): Midia => ({
+/** Foto com versão de detalhe (arquivo.jpg) e de grade (arquivo-grade.jpg). */
+const foto = (arquivo: string, alt: string, grande = false): Midia => ({
   tipo: "foto",
-  src: `/exemplo/${arquivo}`,
-  grade: `/exemplo/${arquivo}`,
-  largura: 960,
-  altura: 1280,
+  src: `/exemplo/${arquivo}.jpg`,
+  grade: `/exemplo/${arquivo}-grade.jpg`,
+  largura: grande ? 1200 : 960,
+  altura: grande ? 1600 : 1280,
   alt,
 });
 
@@ -23,14 +24,14 @@ export const produtosExemplo: Produto[] = [
     cor: "Branco/Cinza/Preto",
     chaveModelo: "adidas-adi2000",
     publico: "masculino",
-    precoCentavos: 59990, // provisório
+    precoCentavos: 59990,
     precoPromocionalCentavos: null,
-    numeracoes: [38, 39, 40, 41, 42, 43], // provisório
+    numeracoes: [38, 39, 40, 41, 42, 43],
     midia: [
-      foto("adidas-adi2000-1.jpg", "adidas ADI2000 branco, cinza e preto, vista lateral sobre a caixa"),
-      foto("adidas-adi2000-2.jpg", "adidas ADI2000, vista de três quartos com os cadarços largos"),
-      foto("adidas-adi2000-3.jpg", "Par de adidas ADI2000 em frente à caixa"),
-      foto("adidas-adi2000-4.jpg", "adidas ADI2000, vista lateral interna"),
+      foto("adidas-adi2000-1", "adidas ADI2000 branco, cinza e preto, vista lateral sobre a caixa"),
+      foto("adidas-adi2000-2", "adidas ADI2000, vista de três quartos com os cadarços largos"),
+      foto("adidas-adi2000-3", "Par de adidas ADI2000 em frente à caixa"),
+      foto("adidas-adi2000-4", "adidas ADI2000, vista lateral interna"),
     ],
     descricao:
       "Visual skate dos anos 2000, com cadarços largos, solado preto robusto e as três listras em contraste. (Descrição provisória.)",
@@ -47,13 +48,13 @@ export const produtosExemplo: Produto[] = [
     cor: "Branco/Cinza/Azul",
     chaveModelo: "adidas-forum-low",
     publico: "feminino",
-    precoCentavos: 54990, // provisório
-    precoPromocionalCentavos: 47990, // provisório — serve para testar a exibição de oferta
-    numeracoes: [34, 35, 36, 37, 38, 39], // provisório
+    precoCentavos: 54990,
+    precoPromocionalCentavos: 47990,
+    numeracoes: [34, 35, 36, 37, 38, 39],
     midia: [
-      foto("adidas-forum-low-1.jpg", "adidas Forum Low branco, cinza e azul, vista lateral sobre a caixa"),
-      foto("adidas-forum-low-2.jpg", "adidas Forum Low, vista de três quartos com a tira no tornozelo"),
-      foto("adidas-forum-low-3.jpg", "adidas Forum Low na mão, mostrando as listras azuis"),
+      foto("adidas-forum-low-1", "adidas Forum Low branco, cinza e azul, vista lateral sobre a caixa"),
+      foto("adidas-forum-low-2", "adidas Forum Low, vista de três quartos com a tira no tornozelo"),
+      foto("adidas-forum-low-3", "adidas Forum Low na mão, mostrando as listras azuis"),
     ],
     descricao:
       "Clássico do basquete dos anos 80 em versão cano baixo, com tira no tornozelo e listras azuis. (Descrição provisória.)",
@@ -70,20 +71,124 @@ export const produtosExemplo: Produto[] = [
     cor: "Branco/Marrom",
     chaveModelo: "nike-dunk-low",
     publico: "feminino",
-    precoCentavos: 79990, // provisório
+    precoCentavos: 79990,
     precoPromocionalCentavos: null,
-    numeracoes: [34, 35, 36, 37, 38, 39], // provisório
+    numeracoes: [34, 35, 36, 37, 38, 39],
     midia: [
-      foto("nike-dunk-low-1.jpg", "Nike Dunk Low branco e marrom, vista lateral sobre a caixa"),
-      foto("nike-dunk-low-2.jpg", "Par de Nike Dunk Low em frente à caixa"),
-      foto("nike-dunk-low-3.jpg", "Nike Dunk Low sobre a caixa, vista de três quartos"),
-      foto("nike-dunk-low-4.jpg", "Nike Dunk Low, vista frontal de três quartos"),
+      foto("nike-dunk-low-1", "Nike Dunk Low branco e marrom, vista lateral sobre a caixa"),
+      foto("nike-dunk-low-2", "Par de Nike Dunk Low em frente à caixa"),
+      foto("nike-dunk-low-3", "Nike Dunk Low sobre a caixa, vista de três quartos"),
+      foto("nike-dunk-low-4", "Nike Dunk Low, vista frontal de três quartos"),
     ],
-    descricao:
-      "Ícone do basquete que virou clássico de rua, em branco com marrom. (Descrição provisória.)",
+    descricao: "Ícone do basquete que virou clássico de rua, em branco com marrom. (Descrição provisória.)",
     ativo: true,
     destaque: true,
     criadoEm: "2026-12-15T12:00:00-03:00",
+    exemplo: true,
+  },
+  {
+    id: "exemplo-4",
+    slug: "nike-air-max-azul-marinho-branco",
+    marca: "Nike",
+    modelo: "Air Max",
+    cor: "Azul-marinho/Branco",
+    chaveModelo: "nike-air-max",
+    publico: "unissex",
+    precoCentavos: 74990,
+    precoPromocionalCentavos: 64990,
+    numeracoes: [37, 38, 39, 40, 41, 42, 43],
+    midia: [
+      foto("nike-air-max-azul-1", "Nike Air Max azul-marinho e branco, vista lateral sobre a caixa", true),
+      foto("nike-air-max-azul-2", "Par de Nike Air Max sobre a caixa, vista de três quartos"),
+      foto("nike-air-max-azul-3", "Nike Air Max, vista frontal mostrando o cabedal em tela"),
+      foto("nike-air-max-azul-4", "Par de Nike Air Max em frente à caixa, mostrando a bolha de ar"),
+    ],
+    descricao:
+      "Cabedal em tela com linhas onduladas, entressola branca e amortecimento a ar visível no calcanhar. (Nome do modelo e descrição provisórios.)",
+    ativo: true,
+    destaque: true,
+    criadoEm: "2026-12-18T10:00:00-03:00",
+    exemplo: true,
+  },
+  {
+    id: "exemplo-5",
+    slug: "adidas-forum-low-cinza",
+    marca: "adidas",
+    modelo: "Forum Low",
+    cor: "Cinza",
+    chaveModelo: "adidas-forum-low",
+    publico: "unissex",
+    precoCentavos: 54990,
+    precoPromocionalCentavos: null,
+    numeracoes: [36, 37, 38, 39, 40, 41, 42],
+    midia: [
+      foto("adidas-forum-low-cinza-1", "adidas Forum Low cinza, vista lateral sobre a caixa", true),
+      foto("adidas-forum-low-cinza-2", "Par de adidas Forum Low cinza com solado de borracha caramelo", true),
+    ],
+    descricao: "Forum Low todo em cinza, com acabamento camurçado e solado caramelo. (Descrição provisória.)",
+    ativo: true,
+    destaque: false,
+    criadoEm: "2026-12-18T10:01:00-03:00",
+    exemplo: true,
+  },
+  {
+    id: "exemplo-6",
+    slug: "nike-sb-marrom-preto",
+    marca: "Nike",
+    modelo: "SB",
+    cor: "Marrom/Preto",
+    chaveModelo: "nike-sb",
+    publico: "masculino",
+    precoCentavos: 44990,
+    precoPromocionalCentavos: 39990,
+    numeracoes: [38, 39, 40, 41, 42, 43, 44],
+    midia: [foto("nike-sb-marrom-1", "Par de Nike SB marrom e preto em frente à caixa", true)],
+    descricao: "Tênis de skate em camurça marrom com detalhes pretos e sola off-white. (Nome do modelo e descrição provisórios.)",
+    ativo: true,
+    destaque: false,
+    criadoEm: "2026-12-18T10:02:00-03:00",
+    exemplo: true,
+  },
+  {
+    id: "exemplo-7",
+    slug: "adidas-adi2000-preto-branco",
+    marca: "adidas",
+    modelo: "ADI2000",
+    cor: "Preto/Branco",
+    chaveModelo: "adidas-adi2000",
+    publico: "masculino",
+    precoCentavos: 59990,
+    precoPromocionalCentavos: null,
+    numeracoes: [39, 40, 41, 42, 43],
+    midia: [
+      foto("adidas-adi2000-preto-1", "adidas ADI2000 preto com solado branco, vista lateral sobre a caixa", true),
+      foto("adidas-adi2000-preto-2", "Par de adidas ADI2000 preto em frente à caixa", true),
+    ],
+    descricao: "ADI2000 em preto total no cabedal, com solado branco e detalhes em azul. (Descrição provisória.)",
+    ativo: true,
+    destaque: true,
+    criadoEm: "2026-12-18T10:03:00-03:00",
+    exemplo: true,
+  },
+  {
+    id: "exemplo-8",
+    slug: "nike-dunk-low-preto",
+    marca: "Nike",
+    modelo: "Dunk Low",
+    cor: "Preto",
+    chaveModelo: "nike-dunk-low",
+    publico: "unissex",
+    precoCentavos: 69990,
+    precoPromocionalCentavos: null,
+    numeracoes: [36, 37, 38, 39, 40, 41, 42],
+    midia: [
+      foto("nike-dunk-low-preto-1", "Nike Dunk Low todo preto, vista lateral sobre a caixa"),
+      foto("nike-dunk-low-preto-2", "Par de Nike Dunk Low preto, vista de três quartos"),
+    ],
+    descricao: "Dunk Low todo preto, com cabedal em couro e nobuck. (Descrição provisória.)",
+    ativo: true,
+    destaque: false,
+    criadoEm: "2026-12-18T10:04:00-03:00",
     exemplo: true,
   },
 ];

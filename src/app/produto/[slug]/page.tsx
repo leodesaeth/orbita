@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CardProduto, GradeProdutos } from "@/components/CardProduto";
+import Image from "next/image";
+import { GradeProdutos } from "@/components/CardProduto";
 import { Compra } from "@/components/Compra";
 import { Galeria } from "@/components/Galeria";
 import { Preco } from "@/components/Preco";
@@ -89,12 +90,30 @@ export default async function Page({ params }: PageProps<"/produto/[slug]">) {
           {cores.length > 0 && (
             <div className="mt-6">
               <p className="rotulo mb-2 text-cinza">Outras cores</p>
-              <ul className="flex gap-2">
-                {cores.map((c) => (
-                  <li key={c.id} className="w-20">
-                    <CardProduto produto={c} />
-                  </li>
-                ))}
+              <ul className="flex flex-wrap gap-3">
+                {cores.map((c) => {
+                  const f = capa(c);
+                  return (
+                    <li key={c.id}>
+                      <Link
+                        href={`/produto/${c.slug}`}
+                        className="block w-24 rounded-card bg-white p-1.5 ring-1 ring-inset ring-nevoa hover:ring-obsidian"
+                      >
+                        {f && (
+                          <Image
+                            src={f.grade}
+                            alt=""
+                            width={120}
+                            height={160}
+                            unoptimized
+                            className="aspect-[3/4] w-full rounded object-cover"
+                          />
+                        )}
+                        <span className="mt-1 block text-xs font-medium leading-tight">{c.cor}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           )}
